@@ -12,11 +12,11 @@ from pathlib import Path
 G = "\033[0;32m"; R = "\033[0;31m"; Y = "\033[1;33m"; C = "\033[0m"
 
 BANNER = f"""{G}
- __      ___  __ _____ 
- \\ V /\\ \\ / / || \\_ _|
-  \\ \\/ /\\ V /| |_ \\| |
-   \\ V / | | |  _/ | |
-    \\_/  |_| |_|  |_| 
+__     __   ___     ___     __  __
+\\ \\   / /  |_ _|   / _ \\   |  \\/  |
+ \\ \\ / /    | |   | | | |  | |\\/| |
+  \\ V /     | |   | |_| |  | |  | |
+   \\_/     |___|   \\___/   |_|  |_|
 {C}   Code Hider Tool v1.0{Y}
 ========================================{C}
 """
@@ -150,6 +150,13 @@ def interactive():
 
 # ================= CLI mode =================
 def main():
+    try:
+        run()
+    except (KeyboardInterrupt, EOFError):
+        print(f"\n{Y}[!] تم الخروج{C}")
+        sys.exit(130)
+
+def run():
     parser = argparse.ArgumentParser(
         prog="viom",
         description="VIOM - إخفاء واستخراج كود داخل صور",
