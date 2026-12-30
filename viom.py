@@ -150,6 +150,13 @@ def interactive():
 
 # ================= CLI mode =================
 def main():
+    try:
+        run()
+    except (KeyboardInterrupt, EOFError):
+        print(f"\n{Y}[!] تم الخروج{C}")
+        sys.exit(130)
+
+def run():
     parser = argparse.ArgumentParser(
         prog="viom",
         description="VIOM - إخفاء واستخراج كود داخل صور",
